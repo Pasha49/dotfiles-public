@@ -34,6 +34,9 @@ app_id = "xdg-desktop-portal-gtk"
 is_floating = 1
 width = 1600
 height = 950
+tags = 4
+unfocused_opacity = 0.75
+focused_opacity = 0.9
 app_id = "spotifast"
 
 # Animation rules for specific applications
@@ -71,10 +74,6 @@ app_id = "^com.gabm.satty$"
 [[rule.window_rule]]
 is_tag_silent = 1
 app_id = "org.telegram.desktop"
-
-[[rule.window_rule]]
-tags = 4
-app_id = "spotifast"
 
 [[rule.window_rule]]
 tags = 3
@@ -121,25 +120,12 @@ unfocused_opacity = 0.95
 focused_opacity = 1.0
 app_id = "^firefox$"
 
-[[rule.window_rule]]
-unfocused_opacity = 0.75
-focused_opacity = 0.9
-app_id = "^spotifast$"
-
 
 # Layer Rules
 
 [[rule.layer_rule]]
 no_animation = 1
 layer_name = "selection"
-
-[[rule.layer_rule]]
-no_animation = 1
-layer_name = "dms"
-
-[[rule.layer_rule]]
-no_animation = 1
-layer_name = "dms:.*"
 
 [[rule.layer_rule]]
 no_animation = 1

@@ -9,5 +9,8 @@ packages = [
     "fd",
     "ripgrep",
     "yazi",
-    "git"
+    "neovim",
+    "tmux",
+    "git",
+    "speedtest-cli"
 ]

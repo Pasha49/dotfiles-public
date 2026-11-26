@@ -1,0 +1,13 @@
+[arch]
+packages = [
+    "disktree",
+    "haruna",
+    "vivaldi",
+    "firefox",
+    "spotifast-bin",
+    "moonlight-qt",
+    "zed",
+    "rustconn",
+    "mpv",
+    "luciole-git"
+]

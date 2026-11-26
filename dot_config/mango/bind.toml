@@ -10,7 +10,7 @@
 # exit super+m
 "SUPER+m" = "quit"
 # killclient super+q
-"ALT+q" = "killclient"
+"ALT+q" = "smartkillclient"
 
 # switch window focus
 "SUPER+Tab" = "focusstack,next"
@@ -40,7 +40,8 @@
 
 # switch window status
 "SUPER+g" = "toggleglobal"
-"ALT+Tab" = "toggleoverview"
+#"ALT+Tab" = "toggleoverview"
+"ALT+Tab" = "toggleworkspaceoverview,occupied"
 "ALT+backslash" = "togglefloating"
 "ALT+a" = "togglemaximizescreen"
 "ALT+f" = "togglefullscreen"
@@ -156,8 +157,10 @@
 
 # custom app bindings
 "ALT+t" = "spawn,thunar"
+"ALT+l" = "spawn,luciole"
 "CTRL+SUPER+Return" = "spawn,foot -e yazi"
-"CTRL+ALT+a" = "spawn_shell,grim -g \"$(slurp -b '#2E2A1E55' -c '#fb751bff')\" -t ppm - | satty -f -"
+#"CTRL+ALT+a" = "spawn_shell,grim -g \"$(slurp -b '#2E2A1E55' -c '#fb751bff')\" -t ppm - | satty -f -"
+"CTRL+ALT+a" = "spawn_shell,noctalia msg screenshot-region"
 "CTRL+ALT+r" = "spawn_shell,pkill -SIGINT wf-recorder || wf-recorder -g \"$(slurp -b '#2E2A1E55' -c '#fb751bff')\" -f ~/Downloads/recording_$(date +%Y-%m-%d_%H-%M-%S).mp4"
 "SUPER+l" = "spawn,noctalia msg session lock"
 "SUPER+s" = "spawn_shell,mmsg dispatch view,4; spotifast"

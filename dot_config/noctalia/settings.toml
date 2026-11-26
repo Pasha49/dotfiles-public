@@ -4,12 +4,13 @@ config_version = 14
 ui_scale = 1.2000000104308128
 
 [bar.default]
-center = [ "clock", "weather" ]
+center = [ "screenshot", "widget_5", "clock", "weather" ]
 end = [
     "tray",
     "status_2",
     "group:g1",
-    "bar_2",
+    "group:g4",
+    "printer",
     "widget",
     "notifications",
     "clipboard",
@@ -58,31 +59,18 @@ start = [ "launcher", "group:g3", "widget_3", "wallpaper", "wallhaven", "bar", "
     opacity = 1.0
     padding = 6.0
 
+    [[bar.default.capsule_group]]
+    accordion = false
+    accordion_direction = "end"
+    enabled = true
+    fill = "surface_variant"
+    id = "g4"
+    members = [ "bar_2" ]
+    opacity = 1.0
+    padding = 6.0
+
 [brightness]
 sync_all_monitors = true
-
-[desktop_widgets]
-schema_version = 2
-widget_order = [ "desktop-widget-0000000000000001" ]
-
-    [desktop_widgets.grid]
-    cell_size = 16
-    major_interval = 4
-    visible = true
-
-    [desktop_widgets.widget.desktop-widget-0000000000000001]
-    box_height = 144.0
-    box_width = 240.0
-    cx = 928.0
-    cy = 212.0
-    output = "HDMI-A-3"
-    placement_height = 1080.0
-    placement_width = 1920.0
-    rotation = 0.0
-    type = "clock"
-
-        [desktop_widgets.widget.desktop-widget-0000000000000001.settings]
-        background_opacity = 0.53000000000000003
 
 [idle]
 behavior_order = [ "lock", "screen-off", "lock-and-suspend" ]
@@ -101,6 +89,10 @@ behavior_order = [ "lock", "screen-off", "lock-and-suspend" ]
     action = "screen_off"
     enabled = true
     timeout = 660.0
+
+[lockscreen]
+transition = [ "fade", "zoom" ]
+transition_duration = 500
 
 [nightlight]
 enabled = true
@@ -130,7 +122,9 @@ enabled = [
     "noctalia/wallhaven",
     "alexander/screen-toolkit",
     "davemhammer/tailscale",
-    "blackbartblues/audio-switcher"
+    "blackbartblues/audio-switcher",
+    "tordex/processes",
+    "andrewdems/printers"
 ]
 
 [shell]
@@ -141,6 +135,9 @@ telemetry_enabled = true
 
     [shell.animation]
     enabled = false
+
+    [shell.screenshot]
+    annotate = true
 
     [[shell.session.actions]]
     action = "lock"
@@ -191,7 +188,6 @@ enabled = false
 type = "prponkshe/mango-displays:bar"
 
 [widget.bar_2]
-enabled = false
 type = "icefish/phone-connect:bar"
 
 [widget.bar_3]
@@ -228,12 +224,16 @@ network_speed_compact = true
 network_speed_unit = "mb"
 visualization = "none"
 
+[widget.printer]
+type = "andrewdems/printers:printer"
+
 [widget.ram]
 label_show_units = false
 stat = "ram_pct"
 visualization = "none"
 
 [widget.status]
+hide_when_empty = true
 type = "aristides/udiskie:status"
 
 [widget.status_2]
@@ -265,6 +265,9 @@ type = "3ri4ng0ld/ip-monitor:widget"
 
 [widget.widget_3]
 type = "alexander/screen-toolkit:widget"
+
+[widget.widget_5]
+type = "tordex/processes:widget"
 
 [widget.workspaces]
 inactive_pill_size = 0.55000000000000004
